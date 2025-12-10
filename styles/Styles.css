@@ -1,0 +1,62 @@
+body{
+    background-color: rgb(179, 81, 81);
+}
+h1{color: blanchedalmond;
+    text-align:center;
+font-weight: bold;}
+h2{color: rgb(43, 72, 197);
+text-align: right;
+font-style: italic;
+text-decoration: underline;}
+p{font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;}
+
+.common{
+    background-color: rgb(53, 52, 58);
+    border: 2px solid white;
+    position: absolute;
+
+}
+
+.header {
+   top: 5px;
+left: 15px;
+right: 25px;
+height: fit-content;
+}
+
+.left{
+    top: 115px;
+    left: 15px;
+    width:100px;
+bottom: 40px;
+}
+.main{
+    top: 115px;
+    left: 130px;
+    right: 140px;
+    height: fit-content;
+}
+.right {
+    top: 115px;
+    right: 25px;
+    width: 100px;
+
+    bottom: 40px;
+    /* height: fit-content; */
+}
+.footer {
+    bottom: 5px;
+    height: 25px;
+    right: 25px;
+    left: 15px;
+    position: fixed;
+    z-index: 1;
+}
+
+
+.redtext{
+color: red;
+}
+.purpletext{
+    color: purple;
+}

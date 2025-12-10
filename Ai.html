@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Be Successful in Life</title>
+  <style>
+    /* ====== Root & Reset ====== */
+    :root {
+      --bg1: #0f2027;
+      --bg2: #203a43;
+      --bg3: #2c5364;
+      --accent: #7dd3fc;
+      --accent-2: #a78bfa;
+      --card-border: rgba(255, 255, 255, 0.25);
+      --text: #f7fafc;
+      --muted: #e2e8f0;
+      --link: #93c5fd;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      --maxw: 1200px;
+      --sidebar-w: 320px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      line-height: 1.6;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      background-size: 300% 300%;
+      animation: gradientShift 18s ease infinite;
+      overflow-x: hidden;
+    }
+
+    /* Animated gradient bg */
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Background blobs */
+    .blob {
+      position: fixed;
+      width: 48vmin; height: 48vmin;
+      filter: blur(60px); opacity: 0.35;
+      z-index: 0; border-radius: 50%;
+      mix-blend-mode: screen; pointer-events: none;
+    }
+    .blob.b1 { background: radial-gradient(circle at 30% 30%, #60a5fa, transparent 60%); top: 5vh; left: 6vw; animation: drift1 24s ease-in-out infinite; }
+    .blob.b2 { background: radial-gradient(circle at 70% 40%, #34d399, transparent 60%); bottom: 10vh; right: 8vw; animation: drift2 28s ease-in-out infinite; }
+    .blob.b3 { background: radial-gradient(circle at 50% 70%, #f472b6, transparent 60%); top: 45vh; left: 60vw; animation: drift3 26s ease-in-out infinite; }
+    @keyframes drift1 { 0% {transform: translate(0,0) scale(1);} 50% {transform: translate(2vw,-2vh) scale(1.1);} 100% {transform: translate(0,0) scale(1);} }
+    @keyframes drift2 { 0% {transform: translate(0,0) scale(1);} 50% {transform: translate(-3vw,2vh) scale(1.08);} 100% {transform: translate(0,0) scale(1);} }
+    @keyframes drift3 { 0% {transform: translate(0,0) scale(1);} 50% {transform: translate(1vw,3vh) scale(1.15);} 100% {transform: translate(0,0) scale(1);} }
+
+    /* ====== Layout ====== */
+    .page {
+      position: relative; z-index: 1;
+      padding: 12vh 1rem 10vh; display: grid; justify-items: center;
+    }
+    .container {
+      width: min(100%, var(--maxw));
+      display: grid; grid-template-columns: 1fr; gap: 1.25rem;
+    }
+    @media (min-width: 1024px) {
+      .container { grid-template-columns: 1fr var(--sidebar-w); align-items: start; }
+    }
+
+    /* Sticky title */
+    .title-wrap {
+      position: sticky; top: 1rem;
+      width: min(100%, var(--maxw));
+      display: flex; justify-content: center;
+      margin-bottom: 1.25rem; z-index: 2; padding: 0 0.5rem;
+    }
+    .title {
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+      border: 1px solid var(--card-border); box-shadow: var(--shadow);
+      padding: 1rem 1.5rem; border-radius: 16px; text-align: center;
+    }
+    .title h1 {
+      margin: 0; font-weight: 800; letter-spacing: 0.5px;
+      font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .title p { margin: 0.35rem 0 0; font-size: clamp(0.95rem, 1.6vw, 1.1rem); color: var(--muted); }
+
+    /* Cards & text */
+    .card {
+      width: 100%;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+      border: 1px solid var(--card-border); box-shadow: var(--shadow);
+      border-radius: 20px; padding: clamp(1.2rem, 2.2vw, 2rem);
+    }
+    section { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px dashed rgba(255,255,255,0.18); }
+    section:last-child { border-bottom: none; margin-bottom: 0; }
+    h2 { margin: 0 0 0.5rem; font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-weight: 700; color: #fff; }
+    p { margin: 0.25rem 0 0.75rem; font-size: clamp(1rem, 1.6vw, 1.05rem); color: #eef2f7; }
+    ul { padding-left: 1.1rem; margin: 0.4rem 0 0.9rem; }
+    li { margin-bottom: 0.55rem; }
+    .tip { display: grid; grid-template-columns: 28px 1fr; gap: 0.75rem; align-items: start; margin: 0.75rem 0; }
+    .tip .icon {
+      width: 28px; height: 28px; display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 50%, rgba(147,197,253,0.35), rgba(167,139,250,0.35));
+      border: 1px solid rgba(255,255,255,0.4); color: #fff; border-radius: 8px; font-size: 16px;
+    }
+
+    .callout { margin: 1rem 0; padding: 0.9rem 1rem; border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 14px; background: linear-gradient(135deg, rgba(125,211,252,0.18), rgba(167,139,250,0.14)); }
+    .callout strong { color: #fff; }
+
+    /* Grid helper */
+    @media (min-width: 768px) {
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    }
+
+    /* ====== Video Grid ====== */
+    .video-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 720px) { .video-grid { grid-template-columns: 1fr 1fr; } }
+    .video {
+      position: relative; padding-top: 56.25%; /* 16:9 */
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--card-border); box-shadow: var(--shadow);
+      background: rgba(255,255,255,0.08);
+    }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-fallback {
+      margin-top: 0.35rem; font-size: 0.95rem;
+    }
+    .link-list a {
+      display: inline-block; margin: 0.25rem 0.5rem 0.25rem 0;
+      padding: 0.35rem 0.6rem; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.06);
+      color: var(--link); text-decoration: none;
+    }
+    .link-list a:hover { text-decoration: underline; }
+
+    /* ====== Image Gallery (inline SVGs so they always load) ====== */
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media (min-width: 900px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+    .gallery figure {
+      margin: 0; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--card-border); box-shadow: var(--shadow);
+      background: rgba(255,255,255,0.08);
+    }
+    .gallery .thumb {
+      width: 100%; height: 180px; display: block;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.1));
+    }
+    .gallery figcaption { padding: 0.55rem 0.75rem; font-size: 0.95rem; color: var(--muted);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.08)); }
+
+    /* ====== Sidebar (Motivational Quotes) ====== */
+    aside.sidebar {
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.08));
+      border: 1px solid var(--card-border); box-shadow: var(--shadow);
+      border-radius: 20px; padding: 1rem; position: sticky; top: 1rem;
+    }
+    .sidebar header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .sidebar h3 {
+      margin: 0; font-size: 1.05rem; font-weight: 800; letter-spacing: 0.4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .sidebar .controls { display: flex; gap: 0.35rem; }
+    .sidebar button {
+      border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.08);
+      color: var(--text); border-radius: 10px; padding: 0.35rem 0.6rem; font-size: 0.85rem; cursor: pointer;
+    }
+    .sidebar button:hover { background: rgba(255,255,255,0.14); }
+    .quote { margin: 0.5rem 0 0.25rem; padding: 0.75rem 0.85rem; border-left: 4px solid rgba(125,211,252,0.6);
+      border-radius: 12px; background: linear-gradient(135deg, rgba(125,211,252,0.18), rgba(167,139,250,0.14)); min-height: 100px; transition: opacity 240ms ease; }
+    .quote p { margin: 0; color: #f7fafc; }
+    .quote cite { display: block; margin-top: 0.4rem; font-style: normal; color: var(--muted); font-size: 0.9rem; }
+
+    /* Mobile collapsible sidebar */
+    @media (max-width: 1023px) {
+      aside.sidebar { position: static; }
+      aside.sidebar[aria-expanded="false"] .quote,
+      aside.sidebar[aria-expanded="false"] .quotes-list { display: none; }
+    }
+
+    /* Footer */
+    footer { margin-top: 2rem; text-align: center; color: var(--muted); font-size: 0.95rem; }
+
+    /* Links */
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Tiny scroll effect */
+    .title.shrink h1 { transform: scale(0.96); transition: transform 200ms ease; }
+    .title.shrink p { opacity: 0.9; transition: opacity 200ms ease; }
+  </style>
+</head>
+<body>
+  <!-- Animated background blobs -->
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <main class="page">
+    <!-- Sticky title -->
+    <div class="title-wrap">
+      <div class="title" id="pageTitle">
+        <h1>How to Be Successful in Life</h1>
+        <p>Mindset, habits, and focused action—plus videos, quotes, and inspiration.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- ====== Main Content ====== -->
+      <article class="card">
+        <section>
+          <h2>1) Define Success for Yourself</h2>
+          <p>Success is personal. Clarify what it looks like in your career, relationships, health, and growth.</p>
+          <div class="tip"><div class="icon">🎯</div><div><strong>Write a 1-page vision:</strong> Describe your ideal day 3–5 years from now.</div></div>
+          <div class="tip"><div class="icon">🧭</div><div><strong>Pick 3 priorities:</strong> Choose the three outcomes that would make the next year a win.</div></div>
+        </section>
+
+        <section>
+          <h2>2) Build Systems, Not Just Goals</h2>
+          <p>Goals set direction; systems create momentum. Design daily/weekly rhythms that consistently move you forward.</p>
+          <ul>
+            <li><strong>Daily focus block:</strong> 60–90 minutes device-free on your most important task.</li>
+            <li><strong>Weekly review:</strong> Reflect on wins, lessons, and adjust your plan for the next week.</li>
+            <li><strong>Habit stacking:</strong> Attach new habits to existing ones (e.g., after coffee → 10-minute planning).</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3) Master Your Time & Attention</h2>
+          <p>Protect your energy and attention from distractions. Work in sprints; rest deliberately.</p>
+          <div class="grid-2">
+            <div class="callout"><strong>Focus recipe:</strong> Plan → 25–50 min sprint → 5–10 min break → repeat ×3 → longer break.</div>
+            <div class="callout"><strong>Attention hygiene:</strong> Turn off non-essential notifications. Keep your workspace clean.</div>
+          </div>
+        </section>
+
+        <section>
+          <h2>4) Learn Relentlessly</h2>
+          <p>Compound your advantage by learning a little every day.</p>
+          <ul>
+            <li><strong>Read daily:</strong> 10–20 pages in a high-quality book.</li>
+            <li><strong>Teach to learn:</strong> Summarize what you learned for someone else.</li>
+            <li><strong>Seek feedback:</strong> Ask for specific, actionable input.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>5) Execute: Ship, Iterate, Improve</h2>
+          <p>Action beats ideas. Start small, deliver value, and iterate based on results.</p>
+          <div class="tip"><div class="icon">🚀</div><div><strong>Bias to action:</strong> If it takes &lt;2 minutes, do it now.</div></div>
+          <div class="tip"><div class="icon">🔁</div><div><strong>Iterate weekly:</strong> What worked? What didn’t? What one change will make next week better?</div></div>
+        </section>
+
+        <section>
+          <h2>6) Care for Your Health</h2>
+          <p>Energy is the engine of success—sleep, movement, nutrition, and relationships matter.</p>
+          <ul>
+            <li><strong>Sleep:</strong> Keep consistent times; protect 7–9 hours.</li>
+            <li><strong>Movement:</strong> 20–30 minutes of activity daily—walks count.</li>
+            <li><strong>Nutrition:</strong> Mostly whole foods; hydrate.</li>
+            <li><strong>Relationships:</strong> Invest in people who lift you higher.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>7) Character & Integrity</h2>
+          <p>Trust is built slowly and lost quickly. Do the right thing even when it’s hard.</p>
+          <ul>
+            <li>Be reliable: keep small promises.</li>
+            <li>Own mistakes: apologize, fix, learn.</li>
+            <li>Give credit freely; take responsibility fully.</li>
+          </ul>
+        </section>
+
+        <!-- ====== Video Library ====== -->
+        <section id="videos">
+          <h2>Short Links & Videos to Better Your Life</h2>
+          <p>If embeds don’t load (network restrictions), click the link under each video to open it in a new tab.</p>
+
+          <div class="video-grid">
+            <div>
+              <div class="video">
+                https://www.youtube.com/embed/H14bBuluwB8</iframe>
+              </div>
+              <div class="video-fallback">
+                ▶ https://www.youtube.com/watch?v=H14bBuluwB8Watch on YouTube: Grit</a>
+              </div>
+            </div>
+
+            <div>
+              <div class="video">
+                https://www.youtube.com/embed/JnfBXjWm7hc</iframe>
+              </div>
+              <div class="video-fallback">
+                ▶ https://www.youtube.com/watch?v=JnfBXjWm7hcWatch on YouTube: 30 Days</a>
+              </div>
+            </div>
+
+            <div>
+              <div class="video">
+                <iframe src="https://www.youtube.com/embed/arj7oStGLkU"
+                              <div class="video-fallback">
+                ▶ https://www.youtube.com/watch?v=arj7oStGLkUWatch on YouTube: Procrastination</a>
+              </div>
+            </div>
+
+            <div>
+              <div class="video">
+                https://www.youtube.com/embed/M1CHPnZfFmU</iframe>
+              </div>
+              <div class="video-fallback">
+                ▶ https://www.youtube.com/watch?v=M1CHPnZfFmUWatch on YouTube: Growth Mindset</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="link-list" style="margin-top:0.75rem;">
+            <strong>Quick Links:</strong>
+            https://www.youtube.com/results?search_query=atomic+habits+summary+shortAtomic Habits (summary)</a>
+            https://www.youtube.com/results?search_query=morning+routine+for+productivity+shortMorning routine ideas</a>
+            https://www.youtube.com/results?search_query=growth+mindset+carol+dweck+shortGrowth mindset</a>
+            https://www.youtube.com/results?search_query=deep+work+cal+newport+summary+shortDeep Work (summary)</a>
+          </div>
+        </section>
+
+        <!-- ====== Image Gallery (inline SVGs) ====== -->
+        <section id="gallery">
+          <h2>Inspiration Gallery</h2>
+          <p>These embedded illustrations don’t rely on external sites, so they’ll load anywhere.</p>
+          <div class="gallery">
+            <figure>
+              <div class="thumb">
+                <!-- Sunrise SVG -->
+                <svg viewBox="0 0 400 180" width="100%" height="100%" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="sunrise" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ffaf7b"/><stop offset="50%" stop-color="#ffd3a5"/><stop offset="100%" stop-color="#2c5364"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="400" height="180" fill="url(#sunrise)"/>
+                  <circle cx="200" cy="110" r="40" fill="#fff3c4" opacity="0.9"/>
+                  <rect y="130" width="400" height="50" fill="#2c5364"/>
+                </svg>
+              </div>
+              <figcaption>Fresh starts: sunrise momentum.</figcaption>
+            </figure>
+
+            <figure>
+              <div class="thumb">
+                <!-- Ocean waves SVG -->
+                <svg viewBox="0 0 400 180" width="100%" height="100%" preserveAspectRatio="none">
+                  <rect width="400" height="180" fill="#203a43"/>
+                  <path d="M0,120 C60,100 120,140 180,120 C240,100 300,140 360,120 L400,140 L0,140 Z" fill="#60a5fa" opacity="0.7"/>
+                  <path d="M0,140 C60,120 120,160 180,140 C240,120 300,160 360,140 L400,180 L0,180 Z" fill="#7dd3fc" opacity="0.8"/>
+                </svg>
+              </div>
+              <figcaption>Consistency: waves over time.</figcaption>
+            </figure>
+
+            <figure>
+              <div class="thumb">
+                <!-- Books & coffee SVG -->
+                <svg viewBox="0 0 400 180" width="100%" height="100%" preserveAspectRatio="none">
+                  <rect width="400" height="180" fill="#2c5364"/>
+                  <rect x="60" y="70" width="120" height="60" rx="6" fill="#a78bfa"/>
+                  <rect x="80" y="60" width="140" height="18" rx="4" fill="#93c5fd"/>
+                  <rect x="220" y="65" width="50" height="50" rx="25" fill="#ffd3a5"/>
+                  <path d="M220,65 a25,25 0 0 1 50,0" fill="none" stroke="#ffaf7b" stroke-width="4"/>
+                </svg>
+              </div>
+              <figcaption>Learn daily: pages compound.</figcaption>
+            </figure>
+
+            <figure>
+              <div class="thumb">
+                <!-- Forest trail SVG -->
+                <svg viewBox="0 0 400 180" width="100%" height="100%" preserveAspectRatio="none">
+                  <rect width="400" height="180" fill="#203a43"/>
+                  <polygon points="50,140 70,90 90,140" fill="#34d399"/>
+                  <polygon points="110,140 130,85 150,140" fill="#34d399" opacity="0.9"/>
+                  <polygon points="300,140 320,80 340,140" fill="#34d399"/>
+                  <path d="M0,140 C80,120 160,160 240,140 C320,120 400,160 400,160 L400,180 L0,180 Z" fill="#7dd3fc" opacity="0.5"/>
+                </svg>
+              </div>
+              <figcaption>Systems: a clear path forward.</figcaption>
+            </figure>
+
+            <figure>
+              <div class="thumb">
+                <!-- Runner shoes SVG -->
+                <svg viewBox="0 0 400 180" width="100%" height="100%" preserveAspectRatio="none">
+                  <rect width="400" height="180" fill="#2c5364"/>
+                  <rect x="120" y="100" width="160" height="30" rx="10" fill="#60a5fa"/>
+                  <rect x="130" y="90" width="140" height="20" rx="8" fill="#93c5fd"/>
+                  <circle cx="130" cy="125" r="6" fill="#a78bfa"/>
+                  <circle cx="270" cy="125" r="6" fill="#a78bfa"/>
+                </svg>
+              </div>
+              <figcaption>Energy: move your body.</figcaption>
+            </figure>
+
+            <figure>
+              <div class="thumb">
+                <!-- High five SVG -->
+                <svg viewBox="0 0 400 180" width="100%" height="100%" preserveAspectRatio="none">
+                  <rect width="400" height="180" fill="#203a43"/>
+                  <rect x="140" y="70" width="40" height="60" rx="8" fill="#ffd3a5"/>
+                  <rect x="220" y="70" width="40" height="60" rx="8" fill="#ffd3a5"/>
+                  <circle cx="180" cy="70" r="12" fill="#ffd3a5"/>
+                  <circle cx="220" cy="70" r="12" fill="#ffd3a5"/>
+                </svg>
+              </div>
+              <figcaption>Relationships: success together.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section>
+          <h2>Quick Start Checklist</h2>
+          <ul>
+            <li>Write your 1-page vision.</li>
+            <li>Identify your top 3 priorities for the next 12 months.</li>
+            <li>Block your daily focus time on the calendar.</li>
+            <li>Do a weekly review every Sunday.</li>
+            <li>Move your body today (walk, stretch, lift, play).</li>
+          </ul>
+        </section>
+
+        <footer>
+          <p>© <span id="year"></span> Your Path to Success — Designed for clarity, momentum, and joy.</p>
+        </footer>
+      </article>
+
+      <!-- ====== Sidebar: Motivational Quotes ====== -->
+      <aside class="sidebar" id="sidebar" aria-expanded="true">
+        <header>
+          <h3>Motivation</h3>
+          <div class="controls">
+            <button id="toggleSidebar" aria-label="Toggle quotes">Hide</button>
+            <button id="prevQuote" aria-label="Previous quote">‹</button>
+            <button id="nextQuote" aria-label="Next quote">›</button>
+          </div>
+        </header>
+        <div class="quote" id="quoteBox">
+          <p>“We are what we repeatedly do. Excellence, then, is not an act, but a habit.”</p>
+          <cite>— Will Durant</cite>
+        </div>
+        <div class="quotes-list" aria-label="More quotes" style="margin-top:0.75rem;">
+          <ul style="margin:0; padding-left:1rem;">
+            <li>“The secret of getting ahead is getting started.” — Mark Twain</li>
+            <li>“It always seems impossible until it’s done.” — Nelson Mandela</li>
+            <li>“Your future is created by what you do today, not tomorrow.” — Robert Kiyosaki</li>
+            <li>“Small daily improvements over time lead to stunning results.” — Robin Sharma</li>
+            <li>“Discipline is remembering what you want.” — David Campbell</li>
+            <li>“Success is the product of daily habits—not once-in-a-lifetime transformations.” — James Clear</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    // Sticky title subtle motion
+    const title = document.getElementById('pageTitle');
+    const yearEl = document.getElementById('year');
+    yearEl.textContent = new Date().getFullYear();
+
+    let lastY = 0;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      if (y > 20 && !title.classList.contains('shrink')) title.classList.add('shrink');
+      else if (y <= 20 && title.classList.contains('shrink')) title.classList.remove('shrink');
+      const delta = Math.max(-10, Math.min(10, y - lastY));
+      title.style.transform = `translateY(${delta * 0.12}px)`;
+      lastY = y;
+    });
+    let scrollTimeout;
+    window.addEventListener('scroll', () => {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => { title.style.transform = 'translateY(0)'; }, 120);
+    });
+
+    // Sidebar quote rotator
+    const quotes = [
+      { text: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.", author: "Will Durant" },
+      { text: "The secret of getting ahead is getting started.", author: "Mark Twain" },
+      { text: "It always seems impossible until it’s done.", author: "Nelson Mandela" },
+      { text: "Your future is created by what you do today, not tomorrow.", author: "Robert Kiyosaki" },
+      { text: "Small daily improvements over time lead to stunning results.", author: "Robin Sharma" },
+      { text: "Discipline is remembering what you want.", author: "David Campbell" },
+      { text: "Success is the product of daily habits—not once-in-a-lifetime transformations.", author: "James Clear" },
+      { text: "Focus is the art of knowing what to say no to.", author: "Unknown" }
+    ];
+    let qi = 0;
+    const quoteBox = document.getElementById('quoteBox');
+    function renderQuote(i) {
+      const q = quotes[i % quotes.length];
+      quoteBox.style.opacity = 0;
+      setTimeout(() => {
+        quoteBox.innerHTML = `<p>“${q.text}”</p><cite>— ${q.author}</cite>`;
+        quoteBox.style.opacity = 1;
+      }, 180);
+    }
+    document.getElementById('prevQuote').addEventListener('click', () => { qi = (qi - 1 + quotes.length) % quotes.length; renderQuote(qi); });
+    document.getElementById('nextQuote').addEventListener('click', () => { qi = (qi + 1) % quotes.length; renderQuote(qi); });
+    setInterval(() => { qi = (qi + 1) % quotes.length; renderQuote(qi); }, 8000);
+
+    // Mobile toggle for sidebar
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('toggleSidebar');
+    toggleBtn.addEventListener('click', () => {
+      const expanded = sidebar.getAttribute('aria-expanded') === 'true';
+      sidebar.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      toggleBtn.textContent = expanded ? 'Show' : 'Hide';
+    });
+  </script>
+</body>
+</html>
